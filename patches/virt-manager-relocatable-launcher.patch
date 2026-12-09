@@ -1,0 +1,12 @@
+--- a/usr/bin/virt-manager
++++ b/usr/bin/virt-manager
+@@ -1,7 +1,8 @@
+ #!/usr/bin/env python3
+ 
+ import sys
+-sys.path.insert(0, "/usr/share/virt-manager")
++import os
++sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "share", "virt-manager"))
+ from virtManager import virtmanager
+ 
+ virtmanager.runcli()
